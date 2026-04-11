@@ -1,3 +1,3 @@
-FROM apache/apisix-dashboard:3.0.1
+FROM apache/apisix-dashboard:3.0.1-alpine
 
 COPY conf.yaml /usr/local/apisix-dashboard/conf/conf.yaml

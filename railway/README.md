@@ -45,7 +45,7 @@ Railway converts compose bind mounts into Railway Volumes, which can only mount 
 Pinned in the Dockerfiles:
 
 - `apache/apisix:3.14.1-debian` (in `apisix/Dockerfile`)
-- `apache/apisix-dashboard:3.0.1` (in `apisix-dashboard/Dockerfile`)
+- `apache/apisix-dashboard:3.0.1-alpine` (in `apisix-dashboard/Dockerfile`)
 - `bitnamilegacy/etcd:3.5.11` (in `docker-compose.yml`)
 
 To upgrade, edit the `FROM` line in the relevant Dockerfile (or the `image:` field for etcd) and redeploy.
