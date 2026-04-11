@@ -18,10 +18,10 @@ services:
       retries: 5
 
   apisix:
-    image: apache/apisix:3.14.1-debian
+    build:
+      context: ./apisix
+      dockerfile: Dockerfile
     restart: always
-    volumes:
-      - ./apisix_conf/config.yaml:/usr/local/apisix/conf/config.yaml:ro
     ports:
       - "9080:9080"
       - "9443:9443"
@@ -32,10 +32,10 @@ services:
       retries: 5
 
   apisix-dashboard:
-    image: apache/apisix-dashboard:3.0.1
+    build:
+      context: ./apisix-dashboard
+      dockerfile: Dockerfile
     restart: always
-    volumes:
-      - ./dashboard_conf/conf.yaml:/usr/local/apisix-dashboard/conf/conf.yaml:ro
     ports:
       - "9000:9000"
     healthcheck:

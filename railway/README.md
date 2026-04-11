@@ -23,23 +23,40 @@ Deploy Apache APISIX API Gateway with the Dashboard UI on Railway.
 - Configure routes via the dashboard UI to point to your upstream services
 - APISIX will proxy traffic through the gateway domain
 
+## Layout
+
+```
+railway/
+  docker-compose.yml           # Railway imports this
+  apisix/
+    Dockerfile                 # Extends apache/apisix, bakes in config
+    config.yaml                # APISIX config
+  apisix-dashboard/
+    Dockerfile                 # Extends apache/apisix-dashboard, bakes in config
+    conf.yaml                  # Dashboard config
+```
+
+### Why custom Dockerfiles?
+
+Railway converts compose bind mounts into Railway Volumes, which can only mount at directories and replace the existing contents of the target path. Mounting a config file directly does not work, and mounting the parent directory wipes out the default files. The workaround is to bake the configs into custom images built from Dockerfiles in the repo, which Railway builds on deploy.
+
 ## Image Versions
 
-Pinned in `docker-compose.yml`:
+Pinned in the Dockerfiles:
 
-- `apache/apisix:3.14.1-debian`
-- `apache/apisix-dashboard:3.0.1`
-- `bitnamilegacy/etcd:3.5.11`
+- `apache/apisix:3.14.1-debian` (in `apisix/Dockerfile`)
+- `apache/apisix-dashboard:3.0.1` (in `apisix-dashboard/Dockerfile`)
+- `bitnamilegacy/etcd:3.5.11` (in `docker-compose.yml`)
 
-To upgrade, edit the `image:` fields in `docker-compose.yml` and redeploy. Railway does not interpret shell-style `${VAR:-default}` syntax in compose image tags.
+To upgrade, edit the `FROM` line in the relevant Dockerfile (or the `image:` field for etcd) and redeploy.
 
 ## Security
 
 **Change these defaults before production use:**
 
-- APISIX Admin API key in `apisix_conf/config.yaml` (default: `edd1c9f034335f136f87ad84b625c8f1`)
-- Dashboard login credentials in `dashboard_conf/conf.yaml` (default: `admin`/`admin`)
-- Dashboard JWT secret in `dashboard_conf/conf.yaml` (default: `secret`)
+- APISIX Admin API key in `apisix/config.yaml` (default: `edd1c9f034335f136f87ad84b625c8f1`)
+- Dashboard login credentials in `apisix-dashboard/conf.yaml` (default: `admin`/`admin`)
+- Dashboard JWT secret in `apisix-dashboard/conf.yaml` (default: `secret`)
 
 ## Local Testing
 
