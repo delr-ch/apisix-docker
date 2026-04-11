@@ -4,7 +4,7 @@ conf:
     port: 9000
   etcd:
     endpoints:
-      - etcd:2379
+      - http://etcd.railway.internal:2379
   log:
     error_log:
       level: warn

@@ -1,6 +1,6 @@
 apisix:
   node_listen: 9080
-  enable_ipv6: false
+  enable_ipv6: true
 
   enable_control: true
   control:
@@ -23,7 +23,7 @@ deployment:
 
   etcd:
     host:
-      - "http://etcd:2379"
+      - "http://etcd.railway.internal:2379"
     prefix: "/apisix"
     timeout: 30
 
