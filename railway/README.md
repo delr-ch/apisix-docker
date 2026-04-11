@@ -23,12 +23,15 @@ Deploy Apache APISIX API Gateway with the Dashboard UI on Railway.
 - Configure routes via the dashboard UI to point to your upstream services
 - APISIX will proxy traffic through the gateway domain
 
-## Environment Variables
+## Image Versions
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `APISIX_IMAGE_TAG` | `3.14.1-debian` | APISIX Docker image tag |
-| `APISIX_DASHBOARD_IMAGE_TAG` | `3.0.1` | Dashboard Docker image tag |
+Pinned in `docker-compose.yml`:
+
+- `apache/apisix:3.14.1-debian`
+- `apache/apisix-dashboard:3.0.1`
+- `bitnamilegacy/etcd:3.5.11`
+
+To upgrade, edit the `image:` fields in `docker-compose.yml` and redeploy. Railway does not interpret shell-style `${VAR:-default}` syntax in compose image tags.
 
 ## Security
 

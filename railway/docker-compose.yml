@@ -18,7 +18,7 @@ services:
       retries: 5
 
   apisix:
-    image: apache/apisix:${APISIX_IMAGE_TAG:-3.14.1-debian}
+    image: apache/apisix:3.14.1-debian
     restart: always
     volumes:
       - ./apisix_conf/config.yaml:/usr/local/apisix/conf/config.yaml:ro
@@ -32,7 +32,7 @@ services:
       retries: 5
 
   apisix-dashboard:
-    image: apache/apisix-dashboard:${APISIX_DASHBOARD_IMAGE_TAG:-3.0.1}
+    image: apache/apisix-dashboard:3.0.1
     restart: always
     volumes:
       - ./dashboard_conf/conf.yaml:/usr/local/apisix-dashboard/conf/conf.yaml:ro
